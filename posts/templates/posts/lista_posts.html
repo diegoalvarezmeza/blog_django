@@ -3,16 +3,25 @@
 {% block title %}Posts |Hablando de Machine Learning{% endblock %}
 
 {% block content %}
-    <h2>Listado de posts</h2>
+<h1>Listado de posts</h1>
+<a href="{% url 'crear_post' %}">Crear nuevo post</a>
+{% for post in posts %}
+    <article>
+        {% if post.imagen %}
+            <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" width="250" />
+        {% endif %}
 
-    <ul>
-        {% for post in posts %}
-            <li>
-                    {{ post.titulo }}
-                </a>
-                - {{ post.autor }}: {{post.contenido|truncatewords:10}} 
-            </li>
-
-        {% endfor %}
-    </ul>
+        <h2>
+            <a href="{% url 'detalle_post' post.slug %}">
+                {{ post.titulo }}
+            </a>
+        </h2>
+        <p>{{ post.contenido|truncatewords:30 }}</p>
+        <p>Autor: {{ post.autor }}</p>
+        <p>Estado: {{ post.estado }}</p>
+        <p>Fecha: {{ post.fecha_creacion }}</p>
+    </article>
+{% empty %}
+    <p>No hay posts cargados.</p>
+{% endfor %}
 {% endblock %}
