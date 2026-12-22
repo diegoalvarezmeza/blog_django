@@ -7,7 +7,7 @@
     {% if perfil.avatar %}
         <img src="{{ perfil.avatar.url }}" alt="Avatar" class="avatar-post" />
     {% else %}
-        <img src="{% static 'posts/img/default-user.jpeg' %}" alt="Avatar por defecto" class="avatar-post" />
+        <i class="fas fa-user-circle fa-7x text-muted" aria-label="Avatar por defecto"></i>
     {% endif %}
 
     <p><strong>Usuario:</strong> {{ user.username }}</p>
