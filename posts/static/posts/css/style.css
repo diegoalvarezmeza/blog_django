@@ -1,40 +1,37 @@
-body {
+/* Estilos propios que se suman al tema Clean Blog */
+
+/* ---------- Avatar en el menú ---------- */
+.nav-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatar-navbar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Botón "Salir" con el mismo aspecto que los links del menú ---------- */
+.form-logout {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    color: #222;
 }
 
-.site-header {
-    background-color: #222;
-    color: white;
-    padding: 20px;
+.btn-logout {
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
 }
 
-.site-header h1 {
-    margin: 0 0 10px 0;
-}
-
-.site-nav a {
-    color: white;
-    text-decoration: none;
-    margin-right: 15px;
-}
-
-.site-nav a:hover {
-    text-decoration: underline;
-}
-
-.site-main {
-    max-width: 800px;
-    margin: 30px auto;
-    padding: 20px;
-    background-color: white;
-}
-
-.site-footer {
-    text-align: center;
-    padding: 20px;
-    background-color: #222;
-    color: white;
+/* ---------- Avatar en la página de perfil ---------- */
+.avatar-post {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ddd;
 }

@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>{% block title %}Hablando de Machine Learning{% endblock %}</title>
+        <link rel="icon" type="image/x-icon" href="{% static 'posts/startbootstrap-clean-blog-gh-pages/assets/favicon.ico' %}" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- CSS del tema (incluye Bootstrap) -->
+        <link href="{% static 'posts/startbootstrap-clean-blog-gh-pages/css/styles.css' %}" rel="stylesheet" />
+        <!-- CSS propio (avatar, botón de logout, etc.) -->
+        <link href="{% static 'posts/css/style.css' %}" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Navegación -->
+        <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="{% url 'inicio' %}">Hablando de ML</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Abrir menú">
+                    Menú
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0 align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'inicio' %}">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'lista_posts' %}">Ver posts</a></li>
+                        {% if user.is_authenticated %}
+                            <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'crear_post' %}">Crear post</a></li>
+                        {% endif %}
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'acerca' %}">Acerca de</a></li>
+
+                        {% if user.is_authenticated %}
+                            <li class="nav-item">
+                                <a class="nav-link px-lg-3 py-3 py-lg-4 nav-usuario" href="{% url 'perfil' %}">
+                                    {% if user.perfil.avatar %}
+                                        <img src="{{ user.perfil.avatar.url }}" alt="Avatar de {{ user.username }}" class="avatar-navbar" width="32" height="32">
+                                    {% else %}
+                                        <img src="{% static 'posts/img/default-user.jpeg' %}" alt="Avatar por defecto" class="avatar-navbar" width="32" height="32">
+                                    {% endif %}
+                                    {{ user.username }}
+                                </a>
+                            </li>
+                            <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'editar_perfil' %}">Editar perfil</a></li>
+                            <li class="nav-item">
+                                <form action="{% url 'logout' %}" method="post" class="form-logout">
+                                    {% csrf_token %}
+                                    <button type="submit" class="nav-link px-lg-3 py-3 py-lg-4 btn-logout">Salir</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'login' %}">Iniciar sesión</a></li>
+                            <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'registro' %}">Crear cuenta</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Encabezado con imagen de fondo -->
+        <header class="masthead" style="background-image: url('{% block header_imagen %}{% static 'posts/startbootstrap-clean-blog-gh-pages/assets/img/post-bg.jpg' %}{% endblock %}')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="post-heading">
+                            <h1>{% block header_titulo %}Hablando de los fundamentos de la Inteligencia Artificial{% endblock %}</h1>
+                            <h2 class="subheading">{% block header_subtitulo %}{% endblock %}</h2>
+                            <span class="meta">{% block header_meta %}{% endblock %}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido de cada página -->
+        <article class="mb-4">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        {% block content %}
+                        {% endblock %}
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Footer -->
+        <footer class="border-top">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="small text-center text-muted fst-italic">Creado con Django &middot; {% now "Y" %}</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bootstrap core JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- JS del tema (menú que se oculta al hacer scroll) -->
+        <script src="{% static 'posts/startbootstrap-clean-blog-gh-pages/js/scripts.js' %}"></script>
+        <!-- JS propio -->
+        <script src="{% static 'posts/js/main.js' %}"></script>
+    </body>
+</html>

@@ -62,7 +62,7 @@ def editar_post(request, slug):
         "titulo_pagina": "Editar Post",
         "texto_boton": "Actualizar"
     })
-
+@login_required
 def eliminar_post(request, slug):
     post = get_object_or_404(Post, slug=slug)
 
